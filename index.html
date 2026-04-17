@@ -1,0 +1,143 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GETIX PROXY - VIP ACCESS</title>
+    
+    <script id="popunder-script"></script>
+
+    <script src="https://doubtfulimpatient.com/7d/c7/a6/7dc7a61bb7a6c976c211035a3fdd4cfe.js"></script>
+
+    <style>
+        :root { --neon: #00f2fe; --glass: rgba(255, 255, 255, 0.1); }
+        body, html { margin: 0; padding: 0; height: 100%; background: #000; color: white; font-family: 'Poppins', sans-serif; overflow: hidden; }
+        
+        /* Splash Screen */
+        #splash { position: fixed; inset: 0; background: #000; display: flex; flex-direction: column; justify-content: center; align-items: center; z-index: 9999; transition: 0.8s; }
+        .logo-placeholder { width: 80px; height: 80px; border: 3px solid var(--neon); border-radius: 20px; box-shadow: 0 0 20px var(--neon); display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 2rem; color: var(--neon); animation: pulse 2s infinite; }
+        
+        @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.1); } 100% { transform: scale(1); } }
+
+        /* Main App */
+        #main-app { display: none; height: 100vh; background: radial-gradient(circle at top, #1a1a2e, #000); padding: 20px; box-sizing: border-box; text-align: center; }
+        .glass-card { background: var(--glass); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.1); border-radius: 40px; padding: 30px; max-width: 420px; margin: 40px auto; position: relative; z-index: 10; }
+        .card-visual { width: 100%; height: 120px; background: linear-gradient(45deg, #1a1a2e, #4facfe); border-radius: 20px; margin-bottom: 20px; display: flex; align-items: center; justify-content: center; font-size: 3rem; }
+        
+        .btn-premium { background: linear-gradient(135deg, #00f2fe, #4facfe); border: none; padding: 18px; border-radius: 50px; color: white; font-weight: 900; width: 100%; font-size: 1.1rem; cursor: pointer; box-shadow: 0 10px 20px rgba(0, 242, 254, 0.4); text-transform: uppercase; transition: 0.3s; }
+        .btn-premium:disabled { background: #333 !important; opacity: 0.6; box-shadow: none; }
+        
+        .step-txt { color: var(--neon); font-weight: bold; margin-bottom: 20px; font-size: 1.2rem; letter-spacing: 1px; }
+        
+        /* Fixed Banner */
+        .banner-fixed { position: fixed; bottom: 0; left: 0; width: 100%; height: 70px; background: rgba(0,0,0,0.8); z-index: 1000; display: flex; justify-content: center; align-items: center; border-top: 1px solid var(--glass); }
+    </style>
+</head>
+<body>
+
+    <div id="splash">
+        <div class="logo-placeholder">G</div>
+        <h2 style="margin-top:20px; letter-spacing:5px; color: var(--neon);">GETIX PROXY</h2>
+        <p style="color: #555;">Initializing Secure Servers...</p>
+    </div>
+
+    <div id="main-app">
+        <div class="glass-card">
+            <div class="card-visual">🛡️</div>
+            <h2 style="margin:0 0 10px 0;">PREMIUM ACTIVATION</h2>
+            <div class="step-txt" id="statusText">STEP: 1/10</div>
+            
+            <button id="mainBtn" class="btn-premium" onclick="processStep()">ACTIVATE (WATCH AD)</button>
+            
+            <p id="timerMsg" style="margin-top:15px; font-size: 0.9rem; color: #aaa;">Click to start verification</p>
+        </div>
+
+        <div class="banner-fixed">
+            <div id="banner-container">
+                <script type="text/javascript">
+                    atOptions = { 'key' : 'deb5d5480e39c429d0e434cec0dbe8f2', 'format' : 'iframe', 'height' : 50, 'width' : 320, 'params' : {} };
+                </script>
+                <script type="text/javascript" src="https://doubtfulimpatient.com/deb5d5480e39c429d0e434cec0dbe8f2/invoke.js"></script>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentStep = 1;
+        const totalSteps = 10;
+        
+        // Aapke Do Smart Links (Randomized)
+        const adLinks = [
+            "https://doubtfulimpatient.com/cxt0n5hc?key=8f7fbdb6a02a82a92fd0c630d664df30",
+            "https://doubtfulimpatient.com/tp4inyy5?key=c850c006ed377ade6761d2797f383996"
+        ];
+
+        // Aapke Do Pop-under Scripts (Randomized)
+        const popScripts = [
+            "https://doubtfulimpatient.com/8c/3c/63/8c3c63377f3f80fb030f3b29b3c02c4b.js",
+            "https://doubtfulimpatient.com/0c/4a/b5/0c4ab52b74ef5757b2340142e5432b88.js"
+        ];
+
+        const finalDownloadLink = "https://www.mediafire.com/file/nmvsd071j99gfcw/ASTUTE+BETA+OB53.apk/file";
+
+        // Splash screen timer
+        window.onload = () => {
+            // Set random popunder on load
+            const randomPop = popScripts[Math.floor(Math.random() * popScripts.length)];
+            document.getElementById('popunder-script').src = randomPop;
+
+            setTimeout(() => {
+                document.getElementById('splash').style.opacity = '0';
+                setTimeout(() => {
+                    document.getElementById('splash').style.display = 'none';
+                    document.getElementById('main-app').style.display = 'block';
+                }, 800);
+            }, 3000);
+        };
+
+        function processStep() {
+            const btn = document.getElementById('mainBtn');
+            const status = document.getElementById('statusText');
+            const msg = document.getElementById('timerMsg');
+
+            if (currentStep > totalSteps) {
+                window.location.href = finalDownloadLink;
+                return;
+            }
+
+            // Open Random Smart Link
+            const randomAd = adLinks[Math.floor(Math.random() * adLinks.length)];
+            window.open(randomAd, '_blank');
+
+            // Start 30 Sec Timer
+            btn.disabled = true;
+            let timer = 30;
+            msg.innerText = "Don't close the ad page! Verifying...";
+            
+            let countdown = setInterval(() => {
+                btn.innerText = `PLEASE WAIT ${timer}S`;
+                timer--;
+
+                if (timer < 0) {
+                    clearInterval(countdown);
+                    if (currentStep < totalSteps) {
+                        currentStep++;
+                        btn.disabled = false;
+                        btn.innerText = "ACTIVATE NEXT STEP";
+                        status.innerText = `STEP: ${currentStep}/${totalSteps}`;
+                        msg.innerText = "Success! Continue to next step.";
+                    } else {
+                        // All steps complete
+                        currentStep++;
+                        status.innerText = "ALL STEPS COMPLETED ✅";
+                        btn.innerText = "DOWNLOAD NOW";
+                        btn.disabled = false;
+                        btn.style.background = "linear-gradient(135deg, #00ff88, #00bd68)";
+                        msg.innerText = "Your premium file is ready!";
+                    }
+                }
+            }, 1000);
+        }
+    </script>
+</body>
+</html>
